@@ -1,0 +1,2 @@
+# Betanoo
+A betting app 
