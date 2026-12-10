@@ -4,49 +4,307 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Starwide Bet</title>
+<title>Starwide Bet | Sports Central</title>
+<meta name="theme-color" content="#07110d">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#08110e;color:white;font-family:Arial,sans-serif}
-header{background:#101d17;padding:22px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:bold;color:#20d879}
-.logo span{color:white}
-button{background:#16a765;color:white;border:0;padding:12px 20px;border-radius:7px;font-weight:bold}
-.hero{text-align:center;padding:65px 20px;background:linear-gradient(140deg,#123c2a,#07110d)}
-.hero h1{font-size:35px;margin-bottom:12px}
-.hero p{color:#b8c8bf}
-.section{padding:22px}
-.match{background:#14231b;padding:18px;border-radius:10px;margin:14px 0;border:1px solid #294637}
-.odds{display:flex;gap:10px;margin-top:15px}
-.odds button{flex:1;background:#263b30}
-.notice{color:#aebbb3;font-size:13px;text-align:center;padding:25px}
+:root {
+  --bg:#07110d;
+  --panel:#101e17;
+  --green:#18d77b;
+  --gold:#d8b65c;
+  --white:#fff;
+  --muted:#a5b5aa;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+}
+header {
+  background:#0c1912;
+  border-bottom:1px solid #26392e;
+  padding:17px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo {
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:-1px;
+}
+.logo span {color:var(--green)}
+nav {display:flex;gap:22px}
+nav a {
+  color:#d2ded5;
+  text-decoration:none;
+  font-size:14px;
+}
+nav a:hover {color:var(--green)}
+.btn {
+  background:var(--green);
+  color:#06130c;
+  border:0;
+  padding:12px 19px;
+  border-radius:7px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.hero {
+  padding:75px 6%;
+  background:
+  radial-gradient(ellipse at 80% 30%,#17452d 0%,transparent 55%),
+  linear-gradient(120deg,#10291c,#07110d);
+  text-align:center;
+}
+.tag {
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+.hero h1 {
+  font-size:clamp(38px,7vw,65px);
+  line-height:1.08;
+  margin:20px 0;
+}
+.hero h1 span {color:var(--green)}
+.hero p {
+  color:var(--muted);
+  font-size:17px;
+  line-height:1.7;
+}
+.hero .btn {margin-top:15px;padding:15px 28px}
+.section {padding:35px 5%}
+.section-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:22px;
+}
+.section-title h2 {font-size:23px;margin:0}
+.section-title a {
+  color:var(--green);
+  text-decoration:none;
+  font-size:13px;
+}
+.sports {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:13px;
+}
+.sport {
+  background:var(--panel);
+  border:1px solid #263d30;
+  border-radius:12px;
+  text-align:center;
+  padding:23px 8px;
+}
+.sport .emoji {font-size:32px}
+.sport h3 {font-size:14px;margin-bottom:0}
+.featured {
+  background:linear-gradient(120deg,#152c20,#102017);
+  border:1px solid #31513c;
+  border-radius:14px;
+  padding:23px;
+}
+.live {
+  color:var(--green);
+  font-size:12px;
+  font-weight:bold;
+}
+.match {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin:22px 0;
+  text-align:center;
+}
+.team {flex:1;font-weight:bold}
+.team span {
+  display:block;
+  font-size:29px;
+  margin-bottom:9px;
+}
+.vs {color:var(--gold);font-weight:bold}
+.demo-label {
+  color:var(--gold);
+  font-size:11px;
+  text-align:center;
+}
+.odds {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.odd {
+  background:#24382c;
+  border:1px solid #405d48;
+  color:white;
+  padding:13px 5px;
+  border-radius:8px;
+  text-align:center;
+}
+.odd small {
+  display:block;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+.odd strong {font-size:17px}
+.promo {
+  margin:15px 5%;
+  padding:32px 20px;
+  border-radius:14px;
+  text-align:center;
+  background:linear-gradient(120deg,#183e29,#102117);
+  border:1px solid #31543c;
+}
+.promo h2 {font-size:25px}
+.promo p {color:var(--muted);line-height:1.6}
+footer {
+  margin-top:40px;
+  padding:35px 5%;
+  background:#0c1912;
+  border-top:1px solid #26392e;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+footer .logo {margin-bottom:15px}
+footer a {color:var(--green);text-decoration:none}
+#message {
+  position:fixed;
+  bottom:20px;
+  left:5%;
+  right:5%;
+  background:#193b27;
+  border:1px solid var(--green);
+  padding:14px;
+  border-radius:9px;
+  text-align:center;
+  display:none;
+  z-index:20;
+}
+@media(max-width:650px) {
+  header {padding:16px 4%}
+  .logo {font-size:20px}
+  nav {display:none}
+  .hero {padding:65px 6%}
+  .sports {grid-template-columns:repeat(2,1fr)}
+  .section {padding:30px 5%}
+  .match {gap:5px}
+  .team {font-size:13px}
+}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">STARWIDE <span>BET</span></div>
-<button onclick="alert('Account registration coming soon!')">Join Now</button>
+  <div class="logo"><span>STARWIDE</span> BET</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#sports">Sports</a>
+    <a href="#matches">Matches</a>
+    <a href="#about">About</a>
+  </nav>
+  <button class="btn" onclick="demo('Account registration is coming soon!')">
+    Join Now
+  </button>
 </header>
+
 <section class="hero">
-<h1>BET BIG. WIN BIG.</h1>
-<p>Your sports entertainment starts here.</p>
-<button onclick="document.getElementById('sports').scrollIntoView()">Explore Sports</button>
+  <div class="tag">WELCOME TO STARWIDE BET</div>
+  <h1>THE GAME IS <span>YOURS.</span></h1>
+  <p>Your sports entertainment destination.<br>
+  Follow the action. Experience the excitement.</p>
+  <button class="btn" onclick="document.getElementById('sports').scrollIntoView({behavior:'smooth'})">
+    EXPLORE SPORTS →
+  </button>
 </section>
+
 <section class="section" id="sports">
-<h2>⚽ Popular Sports</h2>
-<div class="match">
-<h3>Football</h3>
-<p>Explore football betting markets</p>
-</div>
-<div class="match">
-<h3>🏀 Basketball</h3>
-<p>Explore basketball markets</p>
-</div>
-<div class="match">
-<h3>🎾 Tennis</h3>
-<p>Explore tennis markets</p>
-</div>
+  <div class="section-title">
+    <h2>Explore Sports</h2>
+    <a href="#matches">View matches →</a>
+  </div>
+  <div class="sports">
+    <div class="sport"><div class="emoji">⚽</div><h3>Football</h3></div>
+    <div class="sport"><div class="emoji">🏀</div><h3>Basketball</h3></div>
+    <div class="sport"><div class="emoji">🎾</div><h3>Tennis</h3></div>
+    <div class="sport"><div class="emoji">🏏</div><h3>Cricket</h3></div>
+    <div class="sport"><div class="emoji">🏈</div><h3>American Football</h3></div>
+    <div class="sport"><div class="emoji">🏐</div><h3>Volleyball</h3></div>
+    <div class="sport"><div class="emoji">🥊</div><h3>Boxing</h3></div>
+    <div class="sport"><div class="emoji">🏎️</div><h3>Motorsport</h3></div>
+  </div>
 </section>
-<p class="notice">STARWIDE BET © 2026. Demo website. No real-money betting or payments are enabled.</p>
+
+<section class="section" id="matches">
+  <div class="section-title">
+    <h2>Featured Match</h2>
+    <a href="#about">About us →</a>
+  </div>
+  <div class="featured">
+    <div class="live">● FEATURED MATCH</div>
+    <div class="match">
+      <div class="team"><span>🔴</span>Team A</div>
+      <div class="vs">VS</div>
+      <div class="team"><span>🔵</span>Team B</div>
+    </div>
+    <p class="demo-label">ILLUSTRATIVE DEMO — NOT A REAL FIXTURE</p>
+    <div class="odds">
+      <div class="odd"><small>Home</small><strong>1.80</strong></div>
+      <div class="odd"><small>Draw</small><strong>3.20</strong></div>
+      <div class="odd"><small>Away</small><strong>2.10</strong></div>
+    </div>
+    <p class="demo-label">Sample odds for design demonstration only.</p>
+  </div>
+</section>
+
+<section class="promo">
+  <div class="tag">STARWIDE EXPERIENCE</div>
+  <h2>One Destination. Every Game.</h2>
+  <p>Discover sports, follow your favourite teams and stay connected to the action.</p>
+  <button class="btn" onclick="demo('Registration is not available in this demo.')">
+    Get Started
+  </button>
+</section>
+
+<section class="section" id="about">
+  <h2>About Starwide Bet</h2>
+  <p style="color:#a5b5aa;line-height:1.8">
+    Starwide Bet is a sports entertainment project designed to bring
+    sports information and an engaging experience together in one place.
+    This is currently a demonstration website.
+  </p>
+</section>
+
+<footer>
+  <div class="logo"><span>STARWIDE</span> BET</div>
+  <p>Sports entertainment starts here.</p>
+  <p>© 2026 Starwide Bet. All rights reserved.</p>
+  <p>Demo website. No real-money betting, deposits or withdrawals are enabled.</p>
+  <p>For adults 18+ only. Any future betting service will require applicable licensing and compliance.</p>
+</footer>
+
+<div id="message"></div>
+
+<script>
+function demo(message) {
+  const box = document.getElementById('message');
+  box.textContent = message;
+  box.style.display = 'block';
+  setTimeout(() => box.style.display = 'none', 3000);
+}
+</script>
+
 </body>
 </html>
